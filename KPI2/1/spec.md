@@ -5,7 +5,7 @@
 User - користувач системи та його налаштування
 Agent - AI-агент із фіксованою персоною
 Relationship - зв'язок конкретного User з Agent - зберігає їхній стан, зокрема поточний настрій агента щодо користувача. Пара User–Agent має не більше одного Relationship
-Discussion - обговорення між одним User та одним Agent
+Discussion - обговорення між одним User та одним Agent. Має налаштування видимості пам'яті: global, user або discussion (за замовчуванням discussion)
 Message - повідомлення користувача або агента в Discussion. Повідомлення незмінні
 Thought - короткочасний внутрішній контекст агента в Discussion. Зберігається тимчасово та видаляється після досягнення ліміту
 Memory - довготривала інформація агента. Може бути глобальною, користувацькою або пов'язаною з конкретним Discussion
@@ -17,6 +17,7 @@ Memory належить одному Agent і може бути пов'язан�
 Memory без User є глобальною
 Memory з User без Discussion - користувацькою
 Memory з User і Discussion - пам'яттю Discussion
+Комбінація без User, але з Discussion, недопустима
 Глобальна Memory не повинна містити даних користувача
 Memory, пов'язана з Discussion, повинна належати тому самому User та Agent, що й Discussion
 Видалення User видаляє його Relationship, Discussions, Messages, Thoughts та користувацькі Memories каскадом
@@ -28,4 +29,5 @@ User–Agent не може мати більше одного Relationship
 Кожен Message і Thought належить одному Discussion
 Кожна Memory належить одному Agent
 Модель не містить окремих сутностей для Mood, Memory associations або backend-процесів
+Memory не може бути пов'язана з Discussion без одночасного зв'язку з відповідним User.
 ER-модель повністю відповідає цій специфікації
