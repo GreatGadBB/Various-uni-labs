@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+skinparam shadowing false
+
+actor "Користувач" as User
+
+rectangle "Філософський AI-агент" {
+  usecase "Обговорити тему\nз агентом" as UC1
+  usecase "Обрати, що агент\nможе пам'ятати" as UC2
+  usecase "Змусити агента забути,\nщо він знає про мене" as UC3
+  usecase "Обрати мову" as UC4
+  usecase "Видалити мій акаунт\nі дані" as UC5
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+
+UC2 .> UC1 : <<extend>>
+@enduml

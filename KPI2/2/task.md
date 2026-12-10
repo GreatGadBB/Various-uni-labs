@@ -5,7 +5,6 @@ erDiagram
         string display_name
         string login_identity
         string language
-        string response_style
         datetime created_at
     }
 
@@ -39,6 +38,7 @@ erDiagram
         int id PK
         int discussion_id FK
         int position
+        bool is_filtered
         string author_role "user / agent"
         text content
         datetime created_at
