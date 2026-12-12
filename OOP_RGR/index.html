@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>GlobeLogix</title>
+</head>
+<body>
+    <div id="app">
+        <div id="header">
+            <h1>Geographical Earth map or whatever yay</h1>
+        </div>
+        <div id="globe"></div>
+        <div id="cPanel">
+            <button id="closePanel">×</button>
+            <h2 id="cName">Country name</h2>
+            <p id="cCode">Country code</p>
+            <div id="attributes">
+                <p>No custom attributes yet.</p>
+            </div>
+            <form id="attributesF">
+                <input id="attributeName" type="text" placeholder="Attribute name" required>
+                <input id="attributeValue" type="text" placeholder="Attribute value" required>
+                <button type="submit">Add attribute</button>
+            </form>
+        </div>
+    </div>
+    <script type="module" src="/globeLogix/main.js"></script>
+</body>
+</html>

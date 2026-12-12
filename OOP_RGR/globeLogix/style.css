@@ -1,0 +1,149 @@
+
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    background: #080F1C;
+    color: #E5EDF7;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+#app{
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+#header{
+    height: 80px;
+    width: 100%;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    background: rgba(8, 13, 24, 0.75);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+#header h1{
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+#globe{
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 80px);
+}
+#cPanel{
+    position: absolute;
+    z-index: 5;
+    top: 100px;
+    right: 25px;
+    width: 340px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding: 24px;
+    display: none;
+    background: rgba(13, 27, 46, 0.94);
+    border: 1px solid rgba(100, 160, 220, 0.3);
+    border-radius: 16px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+#cName{
+    margin: 8px 0;
+    font-size: 24px;
+}
+#cCode{
+    color: #79B9E8;
+    font-size: 13px;
+}
+#closePanel{
+    float: right;
+    background: none;
+    border: none;
+    color: #AFC3D9;
+    font-size: 25px;
+    cursor: pointer;
+}
+#closePanel:hover{
+    color: white;
+}
+#attributes{
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+#attributes > div{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 12px;
+    background: rgba(40, 70, 105, 0.3);
+    border: 1px solid rgba(100, 160, 220, 0.15);
+    border-radius: 9px;
+}
+#attributes span{
+    flex: 1;
+    min-width: 100px;
+    overflow-wrap: anywhere;
+}
+#attributes button,
+#attributesF button{
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #245D91;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+#attributes button:hover,
+#attributesF button:hover{
+    background: #347DB9;
+}
+#attributesF{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(100, 160, 220, 0.2);
+}
+#attributesF input{
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #29435F;
+    border-radius: 8px;
+    background: #101E31;
+    color: white;
+    outline: none;
+}
+#attributesF input:focus{
+    border-color: #4D9BD8;
+    box-shadow: 0 0 0 2px rgba(77, 155, 216, 0.15);
+}
+#attributesF input::placeholder{
+    color: #8295AA;
+}
+#attributesF button{
+    padding: 11px;
+    font-weight: 600;
+}
+@media (max-width: 600px){
+    #header{
+        padding: 0 16px;
+    }
+    #header h1{
+        font-size: 19px;
+    }
+    #cPanel{
+        right: 12px;
+        width: calc(100vw - 24px);
+    }
+}
