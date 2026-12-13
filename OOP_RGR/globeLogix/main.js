@@ -21,7 +21,6 @@ const atr={
     fName:document.getElementById("attributeName"),
     fVal:document.getElementById("attributeValue")
 }
-console.log(atr);
 const getCC=(f)=>{
     return f.properties.ISO_A3!=="-99"?f.properties.ISO_A3:f.properties.ADM0_A3;
 }
