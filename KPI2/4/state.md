@@ -32,7 +32,7 @@ stateDiagram-v2
     Failed : exit / hideWorkingIndicator, enableInput
     Failed --> [*]
 
-    Saving : entry / updateMood, save user message, load last 20 messages and memories
+    Saving : entry / updateMood, save user message, updateLastActivity, load last 20 messages and memories
     state work_fork <<fork>>
     Saving --> work_fork
 
@@ -50,14 +50,14 @@ stateDiagram-v2
 
     NoReply : entry / push no reply notice to User
     NoReply : exit / hideWorkingIndicator, enableInput
-    NoReply : lateReply / discard
+    note right of NoReply : a late reply is discarded and never shown to the user
     NoReply --> work_join
 
     Deciding : waits for decision
     state memory_choice <<choice>>
     Deciding --> SavingThought : decision received
     Deciding --> DecisionSkipped : decisionError or no answer in 120 s
-    SavingThought : entry / saveThought, pruneThoughts keep 20
+    SavingThought : entry / saveThought, pruneThoughts at the limit
     SavingThought --> memory_choice
     memory_choice --> SavingMemory : if decision contains a memory
     memory_choice --> DecisionDone : if no memory to save

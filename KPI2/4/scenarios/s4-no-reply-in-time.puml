@@ -16,9 +16,10 @@ participant TextGenerationService as LLM
 User -> UI : sendMessage(text)
 activate UI
 UI -> User : showWorkingIndicator()
+UI -> User : disableMessageInput()
 UI -> Chat : submitMessage(userId, text, discussionId)
 activate Chat
-
+Chat -> Chat : startReplyTimer(120 s)
 Chat -> LLM : screenMessage(text)
 activate LLM
 LLM --> Chat : result = accepted
@@ -48,8 +49,7 @@ activate Memory
 Memory --> Chat : global + user + discussion memories
 deactivate Memory
 
-Chat -> Chat : startReplyTimer(120 s)
-note over Chat : гілка рішення (Thought, Memory) працює як у S1\nі тут не показана
+note over Chat : гілка рішення (runDecision, Thought, Memory) працює паралельно, як у S1,\nі тут не показана. Вона не блокує відповідь
 Chat -> LLM : generateReply(persona, mood, messages, memories)
 activate LLM
 
@@ -61,6 +61,7 @@ alt Відповідь надійшла протягом 120 секунд
   deactivate Message
   Chat ->> UI : pushAgentMessage(message)
   UI -> User : showMessage(message)
+  UI -> User : enableMessageInput()
 else Минуло 120 секунд без відповіді
   Chat -> Chat : timerExpired()
   Chat ->> UI : pushReplyTimeout()
