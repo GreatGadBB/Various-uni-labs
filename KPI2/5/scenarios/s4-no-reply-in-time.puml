@@ -1,0 +1,80 @@
+@startuml
+title S4. Агент не відповідає вчасно
+autonumber
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+
+actor User
+participant "Web interface" as UI
+participant ChatService as Chat
+participant Relationship
+participant Discussion
+participant Message
+participant Memory
+participant TextGenerationService as LLM
+
+User -> UI : sendMessage(text)
+activate UI
+UI -> User : showWorkingIndicator()
+UI -> User : disableMessageInput()
+UI -> Chat : submitMessage(userId, text, discussionId)
+activate Chat
+Chat -> Chat : startReplyTimer(120 s)
+Chat -> LLM : screenMessage(text)
+activate LLM
+LLM --> Chat : result = accepted
+deactivate LLM
+
+Chat -> Relationship : updateMood(relationshipId, text)
+activate Relationship
+Relationship --> Chat : mood, agent persona
+deactivate Relationship
+
+Chat -> Message : saveMessage(discussionId, nextPosition, role = user, text)
+activate Message
+Message --> Chat : message
+deactivate Message
+note right of Message : повідомлення користувача збережено\nдо очікування відповіді
+Chat -> Discussion : updateLastActivity(discussionId)
+activate Discussion
+Discussion --> Chat : ok
+deactivate Discussion
+
+Chat -> Message : getRecentMessages(discussionId, limit = 20)
+activate Message
+Message --> Chat : messages
+deactivate Message
+Chat -> Memory : getMemories(agentId, userId, discussionId)
+activate Memory
+Memory --> Chat : global + user + discussion memories
+deactivate Memory
+
+note over Chat : гілка рішення (runDecision, Thought, Memory) працює паралельно, як у S1,\nі тут не показана. Вона не блокує відповідь
+Chat -> LLM : generateReply(persona, mood, messages, memories)
+activate LLM
+
+alt Відповідь надійшла протягом 120 секунд
+  LLM --> Chat : replyMessages
+  Chat -> Message : saveMessage(discussionId, nextPosition, role = agent, text)
+  activate Message
+  Message --> Chat : message
+  deactivate Message
+  Chat ->> UI : pushAgentMessage(message)
+  UI -> User : showMessage(message)
+  UI -> User : enableMessageInput()
+else Минуло 120 секунд без відповіді
+  Chat -> Chat : timerExpired()
+  Chat ->> UI : pushReplyTimeout()
+  UI -> User : showNoReplyNotice()
+  UI -> User : enableMessageInput()
+  opt Сервіс відповів пізніше за 120 секунд
+    LLM --> Chat : lateReply
+    Chat -> Chat : discardLateReply()
+  end
+end
+deactivate LLM
+
+Chat --> UI : done
+deactivate Chat
+deactivate UI
+@enduml

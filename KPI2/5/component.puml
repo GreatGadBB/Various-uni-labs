@@ -1,0 +1,81 @@
+@startuml
+title Компонентна модель системи «Філософський AI-агент»
+left to right direction
+skinparam shadowing false
+skinparam nodesep 45
+skinparam ranksep 90
+skinparam componentStyle uml2
+skinparam defaultFontName DejaVu Sans
+skinparam rectangle {
+  BorderThickness 2
+  BorderColor #1f4e79
+}
+
+actor User
+
+rectangle "Межа системи: Філософський AI-агент" as System {
+  component "Web interface" as UI <<UI>>
+  component ChatService <<API / Backend>>
+  component AccessService <<Service>>
+  component AgentStateService <<Service>>
+  component "Data Access" as DA <<Data Access>>
+  database Database <<DB>>
+
+  interface IChatApi
+  interface IClientEvents
+  interface IAccess
+  interface IAgentState
+  interface IConversationData
+  interface IAgentData
+  interface IUserData
+  interface IStorage
+}
+
+component TextGenerationService <<External API>>
+component "Identity Provider (OAuth)" as IdP <<External>>
+interface ITextGeneration
+interface IIdentity
+
+User --> UI : HTTPS, TLS 1.2+
+
+' provided interfaces
+ChatService -- IChatApi
+UI -- IClientEvents
+AccessService -- IAccess
+AgentStateService -- IAgentState
+DA -- IConversationData
+DA -- IAgentData
+DA -- IUserData
+Database -- IStorage
+TextGenerationService -- ITextGeneration
+IdP -- IIdentity
+
+' required interfaces
+UI -( IChatApi
+ChatService -( IClientEvents
+ChatService -( IAccess
+ChatService -( IAgentState
+ChatService -( IConversationData
+ChatService -( IUserData
+ChatService -( ITextGeneration
+AccessService -( IIdentity
+AccessService -( IUserData
+AgentStateService -( IConversationData
+AgentStateService -( IAgentData
+DA -( IStorage
+
+legend right
+  Provided interface - коло на лінії від компонента, required interface - гніздо ( біля кола.
+  IChatApi: submitMessage, getDiscussion, listDiscussions,
+    setMemoryVisibility (UC2), forgetMe (UC3), setLanguage (UC4), deleteAccount (UC5)
+  IClientEvents: pushAgentMessage, pushFiltered, pushReplyTimeout, pushError
+  IAccess: authenticate, checkDiscussionAccess
+  IAgentState: updateMood, resetMood, getMemories, saveThought, pruneThoughts, saveMemory, forgetUserMemories
+  IConversationData: getRelationship, createRelationship, createDiscussion, getDiscussion,
+    saveMessage, getRecentMessages, updateLastActivity
+  IAgentData: saveThought, pruneThoughts, saveMemory, getMemories, deleteUserMemories
+  IUserData: findByLoginIdentity, createUser, setLanguage, deleteUserCascade
+  ITextGeneration: screenMessage, generateReply, runDecision
+  IIdentity: verifyToken
+endlegend
+@enduml
