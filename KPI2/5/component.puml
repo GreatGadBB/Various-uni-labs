@@ -69,13 +69,13 @@ legend right
   IChatApi: submitMessage, getDiscussion, listDiscussions,
     setMemoryVisibility (UC2), forgetMe (UC3), setLanguage (UC4), deleteAccount (UC5)
   IClientEvents: pushAgentMessage, pushFiltered, pushReplyTimeout, pushError
-  IAccess: authenticate, checkDiscussionAccess
+  IAccess: authenticate, checkDiscussionAccess (припущення цієї моделі)
   IAgentState: updateMood, resetMood, getMemories, saveThought, pruneThoughts, saveMemory, forgetUserMemories
   IConversationData: getRelationship, createRelationship, createDiscussion, getDiscussion,
     saveMessage, getRecentMessages, updateLastActivity
   IAgentData: saveThought, pruneThoughts, saveMemory, getMemories, deleteUserMemories
   IUserData: findByLoginIdentity, createUser, setLanguage, deleteUserCascade
-  ITextGeneration: screenMessage, generateReply, runDecision
+  ITextGeneration: screenMessage, generateReply(persona, mood, language, messages, memories), runDecision
   IIdentity: verifyToken
 endlegend
 @enduml
