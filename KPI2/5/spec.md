@@ -25,13 +25,13 @@ Payment, SMS, Email - не використовуються, жодна вимо
 ## Інтерфейси
 IChatApi - надає ChatService, вимагає Web interface. Операції: submitMessage, getDiscussion, listDiscussions, а також setMemoryVisibility (UC2), forgetMe (UC3), setLanguage (UC4), deleteAccount (UC5)
 IClientEvents - надає Web interface, вимагає ChatService. Операції: pushAgentMessage, pushFiltered, pushReplyTimeout, pushError
-IAccess - надає AccessService, вимагає ChatService. Операції: authenticate, checkDiscussionAccess
+IAccess - надає AccessService, вимагає ChatService. Операції: authenticate, checkDiscussionAccess. У діаграмах Завдання 3 цих викликів немає, вони є припущенням цієї моделі
 IAgentState - надає AgentStateService, вимагає ChatService. Операції: updateMood, resetMood, getMemories, saveThought, pruneThoughts, saveMemory, forgetUserMemories
 IConversationData - надає Data Access, вимагають ChatService і AgentStateService. Операції: getRelationship, createRelationship, createDiscussion, getDiscussion, saveMessage, getRecentMessages, updateLastActivity
 IAgentData - надає Data Access, вимагає AgentStateService. Операції: saveThought, pruneThoughts, saveMemory, getMemories, deleteUserMemories
 IUserData - надає Data Access, вимагають ChatService і AccessService. Операції: findByLoginIdentity, createUser, setLanguage, deleteUserCascade
 IStorage - надає Database, вимагає Data Access
-ITextGeneration - надає TextGenerationService, вимагає ChatService. Операції: screenMessage, generateReply, runDecision
+ITextGeneration - надає TextGenerationService, вимагає ChatService. Операції: screenMessage, generateReply(persona, mood, language, messages, memories), runDecision
 IIdentity - надає Identity Provider, вимагає AccessService. Операція: verifyToken
 
 ## Межі та правила
@@ -39,7 +39,7 @@ UC1 деталізується повністю. UC2–UC5 окремих ком
 Web interface і ChatService залежать одне від одного через два інтерфейси: команди користувача (IChatApi) і події для користувача (IClientEvents)
 Зовнішні системи викликаються лише двома компонентами: TextGenerationService - ChatService, Identity Provider - AccessService
 Дані між користувачем і системою передаються по HTTPS (TLS 1.2 і вище)
-Сутності моделі даних доступні тільки через Data Access
+Сутності моделі даних доступні тільки через Data Access. Сутності, показані учасниками діаграм Завдання 3, у цій моделі представляють шар даних (Data Access і AgentStateService)
 Логіка створення спогадів і оновлення настрою описується лише як операції AgentStateService, її внутрішній зміст поза обсягом
 
 ## Критерії приймання
