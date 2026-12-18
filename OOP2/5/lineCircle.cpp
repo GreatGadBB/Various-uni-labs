@@ -7,7 +7,6 @@ LineCircleShape::LineCircleShape(int Sx, int Sy, int Ex, int Ey):Shape(Sx,Sy,Ex,
 }
 void LineCircleShape::Show(HDC hdc,bool rubber)
 {
-    // запам'ятали координати лінії, бо нижче Set їх змінює
     int x1=Sx;
     int y1=Sy;
     int x2=Ex;

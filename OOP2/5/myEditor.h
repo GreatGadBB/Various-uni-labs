@@ -2,7 +2,6 @@
 #include <windows.h>
 #include "shape.h"
 const int MAX_OBJECTS=120;
-// Singleton Меєрса: єдиний екземпляр - статична локальна змінна функції Instance
 class MyEditor
 {
     public:

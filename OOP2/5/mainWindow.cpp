@@ -8,13 +8,11 @@
 #pragma comment(lib,"comdlg32.lib")
 #pragma comment(lib,"gdi32.lib")
 #pragma comment(lib,"user32.lib")
-// єдиний екземпляр редактора (Singleton Меєрса)
 static MyEditor& editor=MyEditor::Instance();
 MainWindow::MainWindow()
 {
     hwnd=NULL;
     toolbar=NULL;
-    // події від таблиці: виділення рядка підсвічує фігуру, видалення рядка видаляє фігуру
     table.SetOnSelect([this](int index)
     {
         editor.Select(index);
@@ -139,7 +137,6 @@ void MainWindow::OnSize()
 }
 void MainWindow::OnDestroy()
 {
-    // вікно таблиці закривається разом з програмою
     table.Close();
     PostQuitMessage(0);
 }
@@ -149,20 +146,20 @@ void MainWindow::CreateMenus()
     HMENU FileMenu=CreateMenu();
     HMENU ObjectMenu=CreateMenu();
     HMENU HelpMenu=CreateMenu();
-    AppendMenuW(FileMenu,MF_STRING,ID_OPEN,L"Відкрити...");
-    AppendMenuW(FileMenu,MF_STRING,ID_SAVE,L"Зберегти...");
+    AppendMenuW(FileMenu,MF_STRING,ID_OPEN,L"Open...");
+    AppendMenuW(FileMenu,MF_STRING,ID_SAVE,L"Save...");
     AppendMenuW(FileMenu,MF_SEPARATOR,0,NULL);
-    AppendMenuW(FileMenu,MF_STRING,ID_TABLE,L"Таблиця об’єктів");
+    AppendMenuW(FileMenu,MF_STRING,ID_TABLE,L"Table");
     AppendMenuW(FileMenu,MF_SEPARATOR,0,NULL);
-    AppendMenuW(FileMenu,MF_STRING,ID_EXIT,L"Вийти");
+    AppendMenuW(FileMenu,MF_STRING,ID_EXIT,L"Exit");
     for(int i=0;i<editor.TypeCount();i++)
     {
         AppendMenuW(ObjectMenu,MF_STRING,FIRST_SHAPE_ID+i,editor.TypeName(i));
     }
-    AppendMenuW(HelpMenu,MF_STRING,ID_ABOUT,L"Про програму");
-    AppendMenuW(MainMenu,MF_POPUP,(UINT_PTR)FileMenu,L"Файл");
-    AppendMenuW(MainMenu,MF_POPUP,(UINT_PTR)ObjectMenu,L"Об’єкти");
-    AppendMenuW(MainMenu,MF_POPUP,(UINT_PTR)HelpMenu,L"Довідка");
+    AppendMenuW(HelpMenu,MF_STRING,ID_ABOUT,L"About");
+    AppendMenuW(MainMenu,MF_POPUP,(UINT_PTR)FileMenu,L"File");
+    AppendMenuW(MainMenu,MF_POPUP,(UINT_PTR)ObjectMenu,L"Objects");
+    AppendMenuW(MainMenu,MF_POPUP,(UINT_PTR)HelpMenu,L"Help");
     SetMenu(hwnd,MainMenu);
 }
 HIMAGELIST MainWindow::CreateIcons()
@@ -215,7 +212,6 @@ void MainWindow::SetCurrentObject(int index)
         SendMessageW(toolbar,TB_CHECKBUTTON,FIRST_SHAPE_ID+i,MAKELONG(i==index,0));
     }
 }
-// повністю перебудовує таблицю за поточним станом редактора
 void MainWindow::UpdateTable()
 {
     if(!table.IsOpen())
@@ -252,7 +248,7 @@ void MainWindow::OnSaveFile()
     OPENFILENAMEW ofn={};
     ofn.lStructSize=sizeof(ofn);
     ofn.hwndOwner=hwnd;
-    ofn.lpstrFilter=L"CSV (*.csv)\0*.csv\0Усі файли (*.*)\0*.*\0";
+    ofn.lpstrFilter=L"CSV (*.csv)\0*.csv\0All files (*.*)\0*.*\0";
     ofn.lpstrFile=path;
     ofn.nMaxFile=MAX_PATH;
     ofn.lpstrDefExt=L"csv";
@@ -261,7 +257,7 @@ void MainWindow::OnSaveFile()
     {
         if(!editor.Save(path))
         {
-            MessageBoxW(hwnd,L"Не вдалося записати файл",L"Помилка",MB_OK|MB_ICONERROR);
+            MessageBoxW(hwnd,L"Couldn't write file",L"Error",MB_OK|MB_ICONERROR);
         }
     }
 }
@@ -271,7 +267,7 @@ void MainWindow::OnOpenFile()
     OPENFILENAMEW ofn={};
     ofn.lStructSize=sizeof(ofn);
     ofn.hwndOwner=hwnd;
-    ofn.lpstrFilter=L"CSV (*.csv)\0*.csv\0Усі файли (*.*)\0*.*\0";
+    ofn.lpstrFilter=L"CSV (*.csv)\0*.csv\0All files (*.*)\0*.*\0";
     ofn.lpstrFile=path;
     ofn.nMaxFile=MAX_PATH;
     ofn.Flags=OFN_FILEMUSTEXIST;
@@ -284,7 +280,7 @@ void MainWindow::OnOpenFile()
         }
         else
         {
-            MessageBoxW(hwnd,L"Не вдалося прочитати файл",L"Помилка",MB_OK|MB_ICONERROR);
+            MessageBoxW(hwnd,L"Couldn't read file",L"Error",MB_OK|MB_ICONERROR);
         }
     }
 }
@@ -312,7 +308,7 @@ void MainWindow::OnCommand(int id)
     }
     else if(id==ID_ABOUT)
     {
-        MessageBoxW(hwnd,L"Лабораторна робота №5\nГрафічний редактор об’єктів",L"Довідка",MB_OK);
+        MessageBoxW(hwnd,L"lab5",L"help",MB_OK);
     }
 }
 void MainWindow::OnInitMenuPopup(HMENU menu)

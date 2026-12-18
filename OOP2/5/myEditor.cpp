@@ -8,7 +8,6 @@
 #include "elps.h"
 #include "lineCircle.h"
 #include "cube.h"
-// кожна фігура вміє створити себе за чотирма координатами
 static Shape* NewPoint(int Sx,int Sy,int Ex,int Ey)
 {
     return new PointShape(Sx,Sy);
@@ -35,16 +34,14 @@ static Shape* NewCube(int Sx,int Sy,int Ex,int Ey)
 }
 struct ShapeType
 {
-    const wchar_t* name;                           // назва в меню, підказці та таблиці
-    const char* code;                              // назва типу у файлі CSV
-    Shape* (*create)(int Sx,int Sy,int Ex,int Ey); // створення фігури
-    int ix1;                                       // координати для малювання іконки 24x24
+    const wchar_t* name;
+    const char* code;
+    Shape* (*create)(int Sx,int Sy,int Ex,int Ey);
+    int ix1;
     int iy1;
     int ix2;
     int iy2;
 };
-// ТАБЛИЦЯ ТИПІВ ФІГУР. Новий тип = новий клас + один рядок тут.
-// Меню, кнопки Toolbar, підказки, таблиця та файл будуються з цієї таблиці автоматично.
 static ShapeType types[]=
 {
     {L"Крапка","Point",NewPoint,12,12,12,12},
@@ -227,7 +224,6 @@ void MyEditor::Clear()
     ObjectNumber=0;
     selected=-1;
 }
-// формат CSV: type,x1,y1,x2,y2
 bool MyEditor::Save(const wchar_t* path)
 {
     HANDLE file=CreateFileW(path,GENERIC_WRITE,0,NULL,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
@@ -278,7 +274,6 @@ bool MyEditor::Load(const wchar_t* path)
         int y1;
         int x2;
         int y2;
-        // рядок заголовка та пошкоджені рядки не розпізнаються і пропускаються
         if(sscanf(line.c_str(),"%31[^,],%d,%d,%d,%d",code,&x1,&y1,&x2,&y2)==5)
         {
             int type=FindType(code);

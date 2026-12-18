@@ -43,7 +43,6 @@ void MyTable::Open(HWND owner)
     wc.hCursor=LoadCursorW(NULL,(LPCWSTR)IDC_ARROW);
     wc.hbrBackground=(HBRUSH)(COLOR_BTNFACE+1);
     RegisterClassW(&wc);
-    // розташовуємо праворуч від головного вікна, якщо вміщається на екрані
     RECT r;
     GetWindowRect(owner,&r);
     int w=430;
@@ -58,7 +57,7 @@ void MyTable::Open(HWND owner)
     {
         x=0;
     }
-    CreateWindowExW(0,L"MyTableWindow",L"Таблиця графічних об’єктів",WS_POPUP|WS_CAPTION|WS_SYSMENU|WS_THICKFRAME|WS_VISIBLE,x,r.top,w,h,owner,NULL,hInstance,this);
+    CreateWindowExW(0,L"MyTableWindow",L"Object table",WS_POPUP|WS_CAPTION|WS_SYSMENU|WS_THICKFRAME|WS_VISIBLE,x,r.top,w,h,owner,NULL,hInstance,this);
 }
 void MyTable::Close()
 {
@@ -131,7 +130,7 @@ void MyTable::OnCreate()
     list=CreateWindowExW(WS_EX_CLIENTEDGE,WC_LISTVIEWW,L"",WS_CHILD|WS_VISIBLE|LVS_REPORT|LVS_SINGLESEL|LVS_SHOWSELALWAYS,0,0,0,0,hwnd,(HMENU)(INT_PTR)ID_LIST,hInstance,NULL);
     SendMessageW(list,WM_SETFONT,(WPARAM)font,TRUE);
     SendMessageW(list,LVM_SETEXTENDEDLISTVIEWSTYLE,0,LVS_EX_FULLROWSELECT|LVS_EX_GRIDLINES);
-    const wchar_t* titles[5]={L"Назва",L"x1",L"y1",L"x2",L"y2"};
+    const wchar_t* titles[5]={L"Name",L"x1",L"y1",L"x2",L"y2"};
     int widths[5]={150,60,60,60,60};
     for(int i=0;i<5;i++)
     {
@@ -142,7 +141,7 @@ void MyTable::OnCreate()
         column.iSubItem=i;
         SendMessageW(list,LVM_INSERTCOLUMNW,i,(LPARAM)&column);
     }
-    button=CreateWindowExW(0,L"BUTTON",L"Видалити вибраний",WS_CHILD|WS_VISIBLE,0,0,0,0,hwnd,(HMENU)(INT_PTR)ID_DELETE,hInstance,NULL);
+    button=CreateWindowExW(0,L"BUTTON",L"Delete chosen",WS_CHILD|WS_VISIBLE,0,0,0,0,hwnd,(HMENU)(INT_PTR)ID_DELETE,hInstance,NULL);
     SendMessageW(button,WM_SETFONT,(WPARAM)font,TRUE);
 }
 void MyTable::OnSize()
@@ -173,7 +172,6 @@ LRESULT MyTable::OnNotify(LPARAM lparam)
     if(header->code==LVN_ITEMCHANGED)
     {
         NMLISTVIEW* info=(NMLISTVIEW*)lparam;
-        // реагуємо тільки на зміну виділення, зроблену користувачем
         if(!updating && (info->uChanged&LVIF_STATE) && ((info->uOldState^info->uNewState)&LVIS_SELECTED))
         {
             if(onSelect)

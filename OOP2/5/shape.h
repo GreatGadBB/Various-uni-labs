@@ -15,7 +15,6 @@ class Shape
         }
         virtual ~Shape(){}
         virtual void Show(HDC hdc,bool rubber)=0;
-        // виділена у таблиці фігура малюється товстою помаранчевою лінією
         void SetHighlight(bool highlight)
         {
             this->highlight=highlight;
@@ -35,7 +34,6 @@ class Shape
             this->Ex=Ex;
             this->Ey=Ey;
         }
-        // гумовий слід - чорна пунктирна лінія, виділена фігура - товста помаранчева, готова - суцільна свого кольору
         HPEN MakePen(bool rubber)
         {
             if(rubber)
